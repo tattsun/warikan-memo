@@ -22,7 +22,7 @@
     --members-error-bg: #3b1f1d;
   }
 }
-.members-title { margin: 0 0 8px; font-size: 1.125rem; }
+.members-title { margin: 0 0 8px; font-size: 1.25rem; }
 .members-form { display: flex; gap: 8px; }
 .members-input {
   flex: 1;
