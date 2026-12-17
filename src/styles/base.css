@@ -1,1 +1,36 @@
-/* base: WM-7 で実装 */
+/* 全体のスタイル。色は各画面が自前の変数を持つので、ここは地の色と余白だけ決める */
+:root {
+  color-scheme: light dark;
+  --page-bg: #ffffff;
+  --page-fg: #1c1c1e;
+  --page-border: #d1d1d6;
+  --page-gap: 24px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #1c1c1e;
+    --page-fg: #f2f2f7;
+    --page-border: #48484a;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px max(16px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  display: grid;
+  gap: var(--page-gap);
+}
+#app > h1 { margin: 0; font-size: 1.5rem; line-height: 1.3; }
+#app > section { min-width: 0; }
+#app > section + section { padding-top: var(--page-gap); border-top: 1px solid var(--page-border); }
+button, input, textarea { font-family: inherit; }
